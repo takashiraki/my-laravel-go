@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../storage';
+
+@source inline("flex items-center justify-between gap-1 rounded-md border border-gray-200 border-gray-300 border-gray-900 bg-gray-900 hover:bg-gray-50 px-3 py-1.5 text-sm text-white text-gray-400 text-gray-700");
+
+@theme {
+    --font-sans:
+        'Instrument Sans', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Instrument Serif', 'Hiragino Mincho ProN', 'Yu Mincho', ui-serif, Georgia, serif;
+    --color-ink: #0a0a0b;
+    --color-panel: #131315;
+    --color-line: #29282a;
+    --color-ivory: #f1ece2;
+    --color-muted: #9b958b;
+    --color-gold: #d3b578;
+    --color-gold-light: #ecd9ae;
+    --color-danger: #f0958b;
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-gold);
+        outline-offset: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        transition-duration: 0.01ms !important;
+    }
+}
